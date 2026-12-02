@@ -5,7 +5,7 @@
   "main": "index.js",
   "devDependencies": {
     "@knapsack-pro/playwright": "../playwright",
-    "@playwright/test": "^1.61.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   },
