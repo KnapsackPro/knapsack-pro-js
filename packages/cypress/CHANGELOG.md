@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update dependencies (including `cypress`, `glob`, `minimatch`, `uuid`, `vitest`, `@types/node`)
+
 ## 10.1.0
 
 - Set `KNAPSACK_PRO_SINGLE_BATCH=true` to get only one batch of tests per node

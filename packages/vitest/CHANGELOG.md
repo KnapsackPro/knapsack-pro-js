@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update dependencies (including `vitest`, `glob`, `minimatch`, `uuid`, `@types/node`)
+
 ## 0.7.0
 
 - Set `KNAPSACK_PRO_SINGLE_BATCH=true` to get only one batch of tests per node

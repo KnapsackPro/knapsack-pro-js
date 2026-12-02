@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update dependencies (including `axios`, `uuid`, `vitest`, `@types/node`)
+
 ## 11.2.0
 
 - Set `KNAPSACK_PRO_SINGLE_BATCH=true` to get only one batch of tests per node
