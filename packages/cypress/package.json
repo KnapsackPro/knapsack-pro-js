@@ -72,6 +72,6 @@
     "@types/node": "^26.6.11",
     "cypress": "^15.18.1",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.1"
+    "vitest": "^5.1.2"
   }
 }
