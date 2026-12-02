@@ -56,7 +56,7 @@
     "glob": "^13.0.6",
     "minimatch": "^10.2.5",
     "minimist": "^1.2.8",
-    "uuid": "^14.0.1"
+    "uuid": "^14.0.3"
   },
   "peerDependencies": {
     "jest": ">=23.0.0"
