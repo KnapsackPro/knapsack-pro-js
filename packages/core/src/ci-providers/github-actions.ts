@@ -49,10 +49,6 @@ export class GithubActions extends CIProviderBase {
     return 'GITHUB_ACTIONS' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return true;
-  }
-
   public static get ciProvider(): string {
     return 'GitHub Actions';
   }

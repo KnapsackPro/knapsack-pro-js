@@ -6,7 +6,6 @@ import {
   ciProvider,
 } from '../src/config/knapsack-pro-env.config';
 import { KnapsackProLogger } from '../src/knapsack-pro-logger';
-import * as Urls from '../src/urls';
 
 describe('KnapsackProEnvConfig', () => {
   // Since we use CircleCI for testing, we prevent it from interfering with the tests.
@@ -245,123 +244,6 @@ describe('KnapsackProEnvConfig', () => {
         process.env.BUILDKITE_BRANCH = 'aaa111';
 
         expect(logs).toEqual([]);
-      });
-    });
-  });
-
-  describe('.fixedQueueSplit', () => {
-    afterEach(() => {
-      KnapsackProEnvConfig['$fixedQueueSplit'] = undefined;
-    });
-
-    describe('when ENV exists', () => {
-      describe('when KNAPSACK_PRO_FIXED_QUEUE_SPLIT=false', () => {
-        const TESTS: [string, NodeJS.ProcessEnv, boolean][] = [
-          ['AppVeyor', { APPVEYOR: 'whatever' }, false],
-          ['Buildkite', { BUILDKITE: 'whatever' }, true],
-          ['CircleCI', { CIRCLECI: 'whatever' }, false],
-          ['Cirrus CI', { CIRRUS_CI: 'whatever' }, false],
-          ['Codefresh', { CF_BUILD_ID: 'whatever' }, false],
-          ['Codeship', { CI_NAME: 'codeship' }, true],
-          ['GitHub Actions', { GITHUB_ACTIONS: 'whatever' }, true],
-          ['GitLab CI', { GITLAB_CI: 'whatever' }, true],
-          ['Heroku CI', { HEROKU_TEST_RUN_ID: 'whatever' }, false],
-          ['Semaphore CI 1.0', { SEMAPHORE_BUILD_NUMBER: 'whatever' }, false],
-          [
-            'Semaphore CI 2.0',
-            { SEMAPHORE: 'whatever', SEMAPHORE_WORKFLOW_ID: 'whatever' },
-            false,
-          ],
-          ['Travis CI', { TRAVIS: 'whatever' }, true],
-          ['Unsupported CI', {}, true],
-        ];
-        TESTS.forEach(([ci, env, ciEnv]) => {
-          it(`on ${ci} it is false`, () => {
-            process.env = { ...process.env, ...env };
-            process.env.KNAPSACK_PRO_FIXED_QUEUE_SPLIT = 'false';
-
-            expect(KnapsackProEnvConfig.fixedQueueSplit).toEqual(false);
-
-            if (ciEnv === false) {
-              expect(logs).toEqual([]);
-            } else {
-              expect(logs).toEqual([
-                `You have set the environment variable KNAPSACK_PRO_FIXED_QUEUE_SPLIT to false which could be automatically determined from the CI environment as ${ciEnv}.`,
-              ]);
-            }
-          });
-        });
-      });
-
-      describe('when KNAPSACK_PRO_FIXED_QUEUE_SPLIT=true', () => {
-        const TESTS: [string, NodeJS.ProcessEnv, boolean][] = [
-          ['AppVeyor', { APPVEYOR: 'whatever' }, false],
-          ['Buildkite', { BUILDKITE: 'whatever' }, true],
-          ['CircleCI', { CIRCLECI: 'whatever' }, false],
-          ['Cirrus CI', { CIRRUS_CI: 'whatever' }, false],
-          ['Codefresh', { CF_BUILD_ID: 'whatever' }, false],
-          ['Codeship', { CI_NAME: 'codeship' }, true],
-          ['GitHub Actions', { GITHUB_ACTIONS: 'whatever' }, true],
-          ['GitLab CI', { GITLAB_CI: 'whatever' }, true],
-          ['Heroku CI', { HEROKU_TEST_RUN_ID: 'whatever' }, false],
-          ['Semaphore CI 1.0', { SEMAPHORE_BUILD_NUMBER: 'whatever' }, false],
-          [
-            'Semaphore CI 2.0',
-            { SEMAPHORE: 'whatever', SEMAPHORE_WORKFLOW_ID: 'whatever' },
-            false,
-          ],
-          ['Travis CI', { TRAVIS: 'whatever' }, true],
-          ['Unsupported CI', {}, true],
-        ];
-        TESTS.forEach(([ci, env, ciEnv]) => {
-          it(`on ${ci} it is true`, () => {
-            process.env = { ...process.env, ...env };
-            process.env.KNAPSACK_PRO_FIXED_QUEUE_SPLIT = 'true';
-
-            expect(KnapsackProEnvConfig.fixedQueueSplit).toEqual(true);
-
-            if (ciEnv === true) {
-              expect(logs).toEqual([]);
-            } else {
-              expect(logs).toEqual([
-                `You have set the environment variable KNAPSACK_PRO_FIXED_QUEUE_SPLIT to true which could be automatically determined from the CI environment as ${ciEnv}.`,
-              ]);
-            }
-          });
-        });
-      });
-    });
-
-    describe("when ENV doesn't exist", () => {
-      const TESTS: [string, NodeJS.ProcessEnv, boolean][] = [
-        ['AppVeyor', { APPVEYOR: 'whatever' }, false],
-        ['Buildkite', { BUILDKITE: 'whatever' }, true],
-        ['CircleCI', { CIRCLECI: 'whatever' }, false],
-        ['Cirrus CI', { CIRRUS_CI: 'whatever' }, false],
-        ['Codefresh', { CF_BUILD_ID: 'whatever' }, false],
-        ['Codeship', { CI_NAME: 'codeship' }, true],
-        ['GitHub Actions', { GITHUB_ACTIONS: 'whatever' }, true],
-        ['GitLab CI', { GITLAB_CI: 'whatever' }, true],
-        ['Heroku CI', { HEROKU_TEST_RUN_ID: 'whatever' }, false],
-        ['Semaphore CI 1.0', { SEMAPHORE_BUILD_NUMBER: 'whatever' }, false],
-        [
-          'Semaphore CI 2.0',
-          { SEMAPHORE: 'whatever', SEMAPHORE_WORKFLOW_ID: 'whatever' },
-          false,
-        ],
-        ['Travis CI', { TRAVIS: 'whatever' }, true],
-        ['Unsupported CI', {}, true],
-      ];
-      TESTS.forEach(([ci, env, expected]) => {
-        it(`on ${ci} it is ${expected} and the default value is logged once`, () => {
-          process.env = { ...process.env, ...env };
-
-          expect(KnapsackProEnvConfig.fixedQueueSplit).toEqual(expected);
-          const _ = KnapsackProEnvConfig.fixedQueueSplit;
-          expect(logs).toEqual([
-            `KNAPSACK_PRO_FIXED_QUEUE_SPLIT is not set. Using default value: ${expected}. Learn more at ${Urls.FIXED_QUEUE_SPLIT}`,
-          ]);
-        });
       });
     });
   });

@@ -35,10 +35,6 @@ export class Buildkite extends CIProviderBase {
     return 'BUILDKITE' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return true;
-  }
-
   public static get ciProvider(): string {
     return 'Buildkite';
   }

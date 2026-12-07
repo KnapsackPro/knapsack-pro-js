@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Update dependencies (including `axios`, `uuid`, `vitest`, `@types/node`)
+- Remove `KNAPSACK_PRO_FIXED_QUEUE_SPLIT` (ignored since v10.0.0)
 
 ## 11.2.0
 

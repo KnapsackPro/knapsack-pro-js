@@ -33,10 +33,6 @@ export class HerokuCI extends CIProviderBase {
     return 'HEROKU_TEST_RUN_ID' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return false;
-  }
-
   public static get ciProvider(): string {
     return 'Heroku CI';
   }

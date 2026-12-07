@@ -30,10 +30,6 @@ export class CodefreshCI extends CIProviderBase {
     return 'CF_BUILD_ID' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return false;
-  }
-
   public static get ciProvider(): string {
     return 'Codefresh';
   }
