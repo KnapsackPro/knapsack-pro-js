@@ -10,7 +10,7 @@
   "scripts": {
     "test": "cypress run",
     "cypress:open": "cypress open",
-    "test:ks": "bin/knapsack_pro_cypress"
+    "test:bin": "bin/knapsack_pro_cypress"
   },
   "repository": {
     "type": "git",

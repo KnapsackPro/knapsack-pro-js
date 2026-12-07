@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Update dependencies (including `vitest`, `glob`, `minimatch`, `uuid`, `@types/node`)
+- Fix the filter that discards tests from `node_modules`
 
 ## 0.7.0
 

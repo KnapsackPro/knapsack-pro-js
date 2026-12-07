@@ -18,6 +18,7 @@ import 'vitest/config'; // Needed for the ResolvedConfig.test type
 import { v4 as uuidv4 } from 'uuid';
 import { minimatch } from 'minimatch';
 import { glob } from 'glob';
+import { dirname, normalize, sep } from 'path';
 
 import * as Urls from './urls.js';
 import { closeWithTimeout, extractState, normalizePaths } from './utils.js';
@@ -116,7 +117,9 @@ const allPaths = (resolvedConfig: ResolvedConfig) => {
             }),
         ),
       )
-      .filter((path) => !path.match(/node_modules/));
+      .filter(
+        (path) => !dirname(normalize(path)).split(sep).includes('node_modules'),
+      );
 
     if (paths.length === 0) {
       const errorMessage = `[@knapsack-pro/vitest] Test files cannot be found.\nPlease set KNAPSACK_PRO_TEST_FILE_PATTERN matching your test directory structure.\nLearn more: ${Urls.NO_TESTS_FOUND}`;
