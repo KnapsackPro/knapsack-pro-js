@@ -1,9 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.7.1
 
-- Update dependencies (including `vitest`, `glob`, `minimatch`, `uuid`, `@types/node`)
-- Fix the filter that discards tests from `node_modules`
+### Patch Changes
+
+- Updated dependencies (including `glob`, `minimatch`, `uuid`)
+- Fixed the filter that discards tests from `node_modules`
+- Updated dependencies [32387d0]
+  - @knapsack-pro/core@11.2.1
 
 ## 0.7.0
 

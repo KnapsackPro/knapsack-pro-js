@@ -1,0 +1,15 @@
+{
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@knapsack-pro/bun-example-test-suite",
+    "@knapsack-pro/cypress-example-test-suite",
+    "@knapsack-pro/jest-example-test-suite",
+    "@knapsack-pro/node-example-test-suite",
+    "@knapsack-pro/playwright-example-test-suite",
+    "@knapsack-pro/vitest-example-test-suite"
+  ]
+}

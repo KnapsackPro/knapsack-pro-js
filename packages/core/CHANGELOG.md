@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 11.2.1
 
-- Update dependencies (including `axios`, `uuid`, `vitest`, `@types/node`)
-- Remove `KNAPSACK_PRO_FIXED_QUEUE_SPLIT` (ignored since v10.0.0)
-- Skip running tests in Fallback Mode when the CI node has no remaining test files assigned to it.
+### Patch Changes
+
+- Updated dependencies (including `axios`, `uuid`)
+- Removed `KNAPSACK_PRO_FIXED_QUEUE_SPLIT` (ignored since v10.0.0)
+- Skip running tests in Fallback Mode when the CI node has no remaining test files assigned to it
 
 ## 11.2.0
 

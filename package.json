@@ -34,9 +34,14 @@
     "test:playwright:example": "npm run build -w packages/core && npm run build -w packages/playwright && npm run test:bin -w packages/playwright-example-test-suite",
     "test:cra:example": "cd packages/create-react-app-example && npm install && npm run test:bin",
     "test": "npm run test:core && npm run test:jest && npm run test:vitest && npm run test:node && npm run test:bun && npm run test:cypress && npm run test:playwright",
-    "test:examples": "npm run test:jest:example && npm run test:vitest:example && npm run test:node:example && npm run test:bun:example && npm run test:cypress:example && npm run test:playwright:example && npm run test:cra:example"
+    "test:examples": "npm run test:jest:example && npm run test:vitest:example && npm run test:node:example && npm run test:bun:example && npm run test:cypress:example && npm run test:playwright:example && npm run test:cra:example",
+    "changeset": "TMPDIR=\"${TMPDIR:-${TMP:-${TEMP:-/tmp}}}/.\" changeset",
+    "release:version": "node scripts/add-core-adapter-changeset.cjs && changeset version && npm install --package-lock-only --ignore-scripts"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@changesets/get-release-plan": "^5.0.3",
+    "@changesets/write": "^1.1.0",
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
