@@ -1,5 +1,11 @@
 # Changelog
 
+## 11.2.2
+
+### Patch Changes
+
+- 93a0f72: Upon connection failure, limit diagnostics to prevent the risk of a leak in the logs (previously this relied only on CI masking)
+
 ## 11.2.1
 
 ### Patch Changes

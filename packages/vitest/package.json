@@ -1,7 +1,7 @@
 {
   "name": "@knapsack-pro/vitest",
   "type": "module",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Knapsack Pro Vitest splits Vitest tests across CI nodes and makes sure that tests will run in optimal time on each CI node.",
   "repository": {
     "type": "git",
@@ -52,7 +52,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@knapsack-pro/core": "^11.2.1",
+    "@knapsack-pro/core": "^11.2.2",
     "glob": "^15.0.0",
     "minimatch": "^11.0.10",
     "uuid": "^14.0.3"
