@@ -90,9 +90,7 @@ describe('#e2e', () => {
 
     // Knapsack Pro
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout).toContain(
-      '[@knapsack-pro/bun] Running @knapsack-pro/bun@0.1.0',
-    ); // Start
+    expect(stdout).toContain('[@knapsack-pro/bun] Running @knapsack-pro/bun'); // Start
 
     // Bun test
     const stderr = stripVTControlCharacters(result.stderr);

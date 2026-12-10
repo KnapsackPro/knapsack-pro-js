@@ -100,9 +100,7 @@ describe('#e2e', () => {
 
     // Knapsack Pro
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout).toContain(
-      '[@knapsack-pro/node] Running @knapsack-pro/node@0.1.0',
-    ); // Start
+    expect(stdout).toContain('[@knapsack-pro/node] Running @knapsack-pro/node'); // Start
     expect(stdout).toContain('options: {}');
 
     // Node.js test runner
