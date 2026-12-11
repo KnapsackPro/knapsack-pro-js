@@ -17,6 +17,8 @@
 - Updated dependencies [32387d0]
   - @knapsack-pro/core@11.2.1
 
+- (patch) Fail batches with unhandled Vitest errors (unless `dangerouslyIgnoreUnhandledErrors` is set) or incomplete assigned files, include affected paths when retrying failures, and print unhandled error details.
+
 ## 0.7.0
 
 - Set `KNAPSACK_PRO_SINGLE_BATCH=true` to get only one batch of tests per node
