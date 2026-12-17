@@ -34,7 +34,6 @@ async function main() {
   const command = `npx playwright test --list ${cliArguments} --reporter=@knapsack-pro/playwright/reporters/list`;
   knapsackProLogger.debug(`Executing: ${command}`);
 
-  // Inherit stdio so errors from `playwright test --list` (config/import failures) are visible
   execSync(command, { stdio: 'inherit' });
   const paths = JSON.parse(
     readFileSync('.knapsack-pro/list.json', 'utf8'),
