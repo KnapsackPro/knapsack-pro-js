@@ -2,25 +2,24 @@ version: 2.1
 
 jobs:
   build:
-    parallelism: 2
+    parameters:
+      node-version:
+        type: string
+    parallelism: 1
     working_directory: ~/repo
     docker:
-      - image: cypress/base:22.19.0
+      - image: cypress/base:<< parameters.node-version >>
         environment:
           TERM: xterm # Enable colors in the output
     steps:
       - checkout
       - restore_cache:
           keys:
-            - v2-deps-{{ checksum "package-lock.json" }}
-            - v2-deps-
+            - v2-deps-<< parameters.node-version >>-{{ checksum "package-lock.json" }}
+            - v2-deps-<< parameters.node-version >>-
       - run: npm install
       - run: npm run build
-      # Need a second install to run:
-      #   - npx @knapsack-pro/jest
-      #   - npx @knapsack-pro/cypress
-      # See https://github.com/npm/cli/issues/4591#issuecomment-1111557730
-      - run: npm install
+      - run: npm install # See README.md
       - save_cache:
           paths:
             - node_modules
@@ -29,31 +28,105 @@ jobs:
             - packages/jest-example-test-suite/node_modules
             - packages/vitest/node_modules
             - packages/vitest-example-test-suite/node_modules
+            - packages/node/node_modules
+            - packages/node-example-test-suite/node_modules
+            - packages/bun/node_modules
+            - packages/bun-example-test-suite/node_modules
             - packages/cypress/node_modules
             - packages/cypress-example-test-suite/node_modules
             - ~/.npm
             - ~/.cache
-          key: v2-deps-{{ checksum "package-lock.json" }}
+          key: v2-deps-<< parameters.node-version >>-{{ checksum "package-lock.json" }}
+
       - run: npm run lint
+
       - run: npm run test:core
-      - run: npm run test:jest:unit
-      - run: npm run test:cypress:unit
-      - run: npm run test:vitest:unit
-      - run: npm run test:playwright:unit
+      - run: npm run test:jest
+      - run: npm run test:cypress
+      - run: npm run test:vitest
+      - run: npm run test:playwright
+      - run: npm run test:node
+
+      - run: npm install --global bun@latest
+      - run: npm run test:bun
+
+      - run: npm run build
+
       - run:
           working_directory: ./packages/jest-example-test-suite
           command: |
             export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
             npx @knapsack-pro/jest
-      - run:
-          working_directory: ./packages/vitest-example-test-suite
-          command: |
-            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
-            npx @knapsack-pro/vitest
+
       - run:
           working_directory: ./packages/cypress-example-test-suite
           command: |
             export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
             npx @knapsack-pro/cypress
-      - run: apt-get update && apt-get install --no-install-recommends -y openssl
-      - run: npm run test:cra
+
+      - run:
+          working_directory: ./packages/vitest-example-test-suite
+          command: |
+            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
+            npx @knapsack-pro/vitest
+
+      - run: npx playwright install
+      - run:
+          working_directory: ./packages/playwright-example-test-suite
+          command: |
+            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
+            npx @knapsack-pro/playwright
+
+      - run:
+          working_directory: ./packages/node-example-test-suite
+          command: |
+            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
+            export KNAPSACK_PRO_TEST_FILE_EXCLUDE_PATTERN="**/excludedTest.test.js"
+            npx @knapsack-pro/node
+
+      - run:
+          working_directory: ./packages/bun-example-test-suite
+          command: |
+            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
+            export KNAPSACK_PRO_TEST_FILE_EXCLUDE_PATTERN="**/excludedTest.test.js"
+            bunx @knapsack-pro/bun
+
+      - run:
+          working_directory: ./packages/create-react-app-example
+          command: npm install
+
+      - run:
+          working_directory: ./packages/create-react-app-example
+          command: |
+            export KNAPSACK_PRO_ENDPOINT=https://api-staging.knapsackpro.com
+            suffix=$(printf '%s' "$CIRCLE_BUILD_NUM--$CIRCLE_JOB" | sed -E 's/[^a-zA-Z0-9_-]+/-/g')
+            export KNAPSACK_PRO_TEST_QUEUE_ID="$suffix"
+            export KNAPSACK_PRO_BRANCH="$CIRCLE_BRANCH--$suffix"
+            export KNAPSACK_PRO_TEST_FILE_PATTERN="{**/*.test.ts?(x),**/?(*.)(test).ts?(x)}"
+            npx @knapsack-pro/jest
+
+workflows:
+  build:
+    jobs:
+      - build:
+          matrix:
+            parameters:
+              node-version: ["22.21.0", "24.22.1", "26.14.0"]

@@ -12,6 +12,8 @@ import { defineConfig, devices } from '@playwright/test';
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
+  snapshotPathTemplate:
+    '{testDir}/{testFilePath}-snapshots/{arg}{-projectName}{ext}',
   testDir: './tests',
   /* Run tests in files in parallel */
   fullyParallel: true,

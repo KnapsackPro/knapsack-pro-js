@@ -33,10 +33,6 @@ export class Codeship extends CIProviderBase {
     return process.env.CI_NAME === 'codeship' ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return true;
-  }
-
   public static get ciProvider(): string {
     return 'Codeship';
   }

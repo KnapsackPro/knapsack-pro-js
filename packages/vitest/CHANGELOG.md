@@ -1,8 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.7.2
 
-- (patch) Fail batches with unhandled Vitest errors (unless `dangerouslyIgnoreUnhandledErrors` is set) or incomplete assigned files, include affected paths when retrying failures, and print unhandled error details.
+### Patch Changes
+
+- Update the dependency on `@knapsack-pro/core`.
+- Updated dependencies [93a0f72]
+  - @knapsack-pro/core@11.2.2
+
+## 0.7.1
+
+### Patch Changes
+
+- Updated dependencies (including `glob`, `minimatch`, `uuid`)
+- Fixed the filter that discards tests from `node_modules`
+- Updated dependencies [32387d0]
+  - @knapsack-pro/core@11.2.1
 
 ## 0.7.0
 

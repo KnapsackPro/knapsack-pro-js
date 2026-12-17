@@ -127,6 +127,11 @@ export class KnapsackProCore {
           `Test files to be run in Fallback Mode:\n${inspectedTestFiles}`,
         );
 
+        if (queuePaths.length === 0) {
+          this.finishQueueMode();
+          return;
+        }
+
         onSuccess(queuePaths).then(({ recordedPaths, isTestSuiteGreen }) => {
           this.updateRecordedTestFiles(recordedPaths, isTestSuiteGreen);
           this.finishQueueMode();
@@ -167,7 +172,7 @@ export function updateRecordedTestFiles(
 ) {
   const newTestFiles = Object.entries(newRecordedPaths).map(([path, time]) => ({
     path,
-    time_execution: time,
+    time_execution: Math.round(time * 10000) / 10000, // Keep 4 decimal digits
   }));
   return recordedTestFiles.concat(newTestFiles);
 }

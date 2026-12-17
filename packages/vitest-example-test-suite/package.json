@@ -5,13 +5,13 @@
   "main": "index.js",
   "devDependencies": {
     "@knapsack-pro/vitest": "../vitest",
-    "@vitest/coverage-v8": "^5.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.1"
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "test": "vitest",
-    "test:ks": "bin/knapsack_pro_vitest"
+    "test:bin": "bin/knapsack_pro_vitest"
   },
   "repository": {
     "type": "git",

@@ -30,10 +30,6 @@ export class UnsupportedCI extends CIProviderBase {
     return undefined;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return true;
-  }
-
   public static get testQueueId(): string | undefined {
     return undefined;
   }

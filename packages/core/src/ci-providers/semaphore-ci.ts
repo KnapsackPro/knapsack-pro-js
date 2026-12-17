@@ -39,10 +39,6 @@ export class SemaphoreCI extends CIProviderBase {
     return 'SEMAPHORE_BUILD_NUMBER' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return false;
-  }
-
   public static get ciProvider(): string {
     return 'Semaphore CI 1.0';
   }

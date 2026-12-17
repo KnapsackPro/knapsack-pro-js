@@ -33,10 +33,6 @@ export class TravisCI extends CIProviderBase {
     return 'TRAVIS' in process.env ? this : null;
   }
 
-  public static get fixedQueueSplit(): boolean {
-    return true;
-  }
-
   public static get ciProvider(): string {
     return 'Travis CI';
   }

@@ -1,6 +1,6 @@
 import { ExecSyncOptions, spawnSync } from 'child_process';
 
-import { KnapsackProLogger } from './knapsack-pro-logger.js';
+import type { KnapsackProLogger } from './knapsack-pro-logger.js';
 
 type Command = {
   label: string;
@@ -14,7 +14,7 @@ export const logDiagnostics = (
   endpoint: string,
 ): void => {
   commands(endpoint).forEach((command) => logCommand(logger, command));
-  logEnv(logger);
+  logEnv(logger, process.env);
 };
 
 const commands = (endpoint: string): Command[] => {
@@ -23,30 +23,9 @@ const commands = (endpoint: string): Command[] => {
 
   return [
     {
-      label: `dig ${url.hostname}`,
-      command: 'dig',
-      args: [url.hostname],
-    },
-    {
-      label: `nslookup ${url.hostname}`,
-      command: 'nslookup',
-      args: [url.hostname],
-    },
-    {
-      label: `curl -v ${url.protocol}//${url.hostname}:${port}`,
+      label: `curl ${url.protocol}//${url.hostname}:${port}`,
       command: 'curl',
-      args: ['-v', `${url.protocol}//${url.hostname}:${port}`],
-    },
-    {
-      label: `nc -vz ${url.hostname} ${port}`,
-      command: 'nc',
-      args: ['-vz', url.hostname, port],
-    },
-    {
-      label: `openssl s_client -connect ${url.hostname}:${port} < /dev/null`,
-      command: 'openssl',
-      args: ['s_client', '-connect', `${url.hostname}:${port}`],
-      options: { input: '' },
+      args: [`${url.protocol}//${url.hostname}:${port}`],
     },
   ];
 };
@@ -67,11 +46,14 @@ const logCommand = (logger: KnapsackProLogger, diagnostic: Command): void => {
     .forEach((line) => logger.warn(line));
 };
 
-const logEnv = (logger: KnapsackProLogger): void => {
+export const logEnv = (
+  logger: Pick<KnapsackProLogger, 'warn'>,
+  env: NodeJS.ProcessEnv,
+): void => {
   logger.warn('KNAPSACK_PRO_*');
   logger.warn('==============');
 
-  Object.entries(process.env)
+  Object.entries(env)
     .filter(([key]) => key.startsWith('KNAPSACK_PRO') && !key.includes('TOKEN'))
     .sort(([leftKey], [rightKey]) => leftKey.localeCompare(rightKey))
     .forEach(([key, value]) => logger.warn(`${key}=${value ?? ''}`));

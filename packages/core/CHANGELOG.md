@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased
+## 11.2.2
+
+### Patch Changes
+
+- 93a0f72: Upon connection failure, limit diagnostics to prevent the risk of a leak in the logs (previously this relied only on CI masking)
+
+## 11.2.1
+
+### Patch Changes
+
+- Updated dependencies (including `axios`, `uuid`)
+- Removed `KNAPSACK_PRO_FIXED_QUEUE_SPLIT` (ignored since v10.0.0)
+- Skip running tests in Fallback Mode when the CI node has no remaining test files assigned to it
 
 ## 11.2.0
 

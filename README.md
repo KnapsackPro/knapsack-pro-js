@@ -57,6 +57,8 @@ npm run build
 # Need a second install to run:
 #   - npx @knapsack-pro/jest
 #   - npx @knapsack-pro/vitest
+#   - npx @knapsack-pro/node
+#   - npx @knapsack-pro/bun
 #   - npx @knapsack-pro/cypress
 #   - npx @knapsack-pro/playwright
 # See https://github.com/npm/cli/issues/4591#issuecomment-1111557730
@@ -81,58 +83,34 @@ In `File > Preferences > Settings > Text Editor > Formatting`, enable the `Forma
 
 ### Publishing
 
-#### Core
+For each PR with a publishable change, run `npm run changeset`. Select the packages affected by the change, choose their version bumps, and commit the generated Markdown file with the PR.
 
-```bash
-# merge PR and pull or edit code
-# if new files that should be part of the released npm package were added, please ensure they are included in the `files` array in `package.json`
-# update CHANGELOG to move *unreleased* into the proper *version*
-# LEVEL specifies the type of version increment: major, minor, patch
-npm version LEVEL -w packages/core
-git add --all
-git commit -m "chore: prepare release"
-git tag @knapsack-pro/core@x.x.x
+For nvim:
+
+```sh
+LAUNCH_EDITOR=scripts/nvim.sh npm run changeset
 ```
 
-```bash
-git push origin main --tags
-```
+Run `npm run release:version` to apply pending changesets and update package versions, changelogs, dependency ranges, and the lockfile. Core patch and minor bumps cascade to all six adapters at the same level. A core major gives adapters on `0.x` a minor bump and adapters on `1.x` or higher a major bump. Any larger bump requested by an adapter's own changeset still applies.
+
+Review and commit the generated release changes. Check the `files` array in each releasing package if it has new files to include.
 
 ```bash
-cd packages/core
-npm run build
+git push origin main
+```
+
+Build and publish each releasing package from its workspace, starting with `core` when it is included. Sign in to npm if needed.
+
+```bash
 npm adduser # sign in to npm
-npm publish
-```
 
-#### Jest, Vitest, Cypress, Playwright
-
-Replace PACKAGE with `jest`, `vitest`, `cypress`, or `playwright`. If core changed you'll need to update all of them.
-
-```bash
-# merge PR and pull or edit code
-# if new files that should be part of the released npm package were added, please ensure they are included in the `files` array in `package.json`
-# update CHANGELOG(s) to move *unreleased* into the proper *version*
-# LEVEL specifies the type of version increment: major, minor, patch
-npm version LEVEL -w packages/PACKAGE
-
-npm install @knapsack-pro/core@latest -w packages/PACKAGE
-# make sure @knapsack-pro/core was updated in packages/PACKAGE/package.json (you can retry specifying the version package@x.x.x)
-
-git add --all
-git commit -m "chore: prepare release"
-git tag @knapsack-pro/PACKAGE@x.x.x # can be multiple tags
-```
-
-```bash
-git push origin main --tags
-```
-
-```bash
-cd packages/PACKAGE
-npm run build
-npm adduser # sign in to npm
-npm publish
+for package in core jest cypress vitest playwright node bun; do
+    (
+        cd "packages/$package" &&
+        npm run build &&
+        npm publish
+    )
+done
 ```
 
 Remember to update `TestSuiteClientVersionChecker` for the Knapsack Pro API repository.
@@ -144,10 +122,14 @@ Read the READMEs inside the nested `packages/`:
 - [core](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/core)
 - [jest](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/jest)
 - [vitest](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/vitest)
+- [node](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/node)
+- [bun](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/bun)
 - [cypress](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/cypress)
 - [playwright](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/playwright)
 - [jest-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/jest-example-test-suite)
 - [vitest-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/vitest-example-test-suite)
+- [node-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/node-example-test-suite)
+- [bun-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/bun-example-test-suite)
 - [cypress-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/cypress-example-test-suite)
 - [playwright-example-test-suite](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/playwright-example-test-suite)
 - [create-react-app-example](https://github.com/KnapsackPro/knapsack-pro-js/tree/main/packages/create-react-app-example)

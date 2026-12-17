@@ -20,8 +20,6 @@ const mask = (string: string): string => {
 };
 
 export class KnapsackProEnvConfig {
-  private static $fixedQueueSplit: boolean | undefined;
-
   private static $knapsackProLogger: KnapsackProLogger = knapsackProLogger;
 
   public static get endpoint(): string {
@@ -41,30 +39,6 @@ export class KnapsackProEnvConfig {
       `Please set test suite API token in CI environment variables.
       Please check README for the Knapsack Pro client library.`,
     );
-  }
-
-  public static get fixedQueueSplit(): boolean {
-    if (this.$fixedQueueSplit !== undefined) {
-      return this.$fixedQueueSplit;
-    }
-
-    const envValue = this.envFor(
-      'KNAPSACK_PRO_FIXED_QUEUE_SPLIT',
-      'fixedQueueSplit',
-    );
-
-    this.$fixedQueueSplit = this.parseBoolean(
-      envValue,
-      'KNAPSACK_PRO_FIXED_QUEUE_SPLIT',
-    );
-
-    if (!('KNAPSACK_PRO_FIXED_QUEUE_SPLIT' in process.env)) {
-      this.$knapsackProLogger.info(
-        `KNAPSACK_PRO_FIXED_QUEUE_SPLIT is not set. Using default value: ${this.$fixedQueueSplit}. Learn more at ${Urls.FIXED_QUEUE_SPLIT}`,
-      );
-    }
-
-    return this.$fixedQueueSplit;
   }
 
   private static parseBoolean(value: string | boolean, name: string): boolean {

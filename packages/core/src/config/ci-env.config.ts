@@ -48,7 +48,6 @@ export type CIProviderMethod =
   | 'commitHash'
   | 'branch'
   | 'userSeat'
-  | 'fixedQueueSplit'
   | 'testQueueId';
 
 export class CIEnvConfig {
@@ -78,10 +77,6 @@ export class CIEnvConfig {
 
   public static get userSeat(): string | undefined {
     return this.ciEnvFor('userSeat');
-  }
-
-  public static get fixedQueueSplit(): boolean {
-    return this.ciEnvFor('fixedQueueSplit');
   }
 
   public static get testQueueId(): string | undefined {
