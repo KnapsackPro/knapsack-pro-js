@@ -34,7 +34,7 @@ async function main() {
   const command = `npx playwright test --list ${cliArguments} --reporter=@knapsack-pro/playwright/reporters/list`;
   knapsackProLogger.debug(`Executing: ${command}`);
 
-  execSync(command, { stdio: 'ignore' });
+  execSync(command, { stdio: 'inherit' });
   const paths = JSON.parse(
     readFileSync('.knapsack-pro/list.json', 'utf8'),
   ) as string[];

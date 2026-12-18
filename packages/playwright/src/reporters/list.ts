@@ -1,5 +1,5 @@
 import { writeFileSync } from 'fs';
-import type { FullConfig, Suite } from '@playwright/test/reporter';
+import type { FullConfig, Suite, TestError } from '@playwright/test/reporter';
 
 import type { ReporterV2 } from './reporterV2.js';
 import { pathWithRootDir } from './utils.js';
@@ -27,6 +27,10 @@ class ListReporter implements ReporterV2 {
       .allTests()
       .forEach((test) => paths.add(pathWithRootDir(test, this.config)));
     writeFileSync('.knapsack-pro/list.json', JSON.stringify(Array.from(paths)));
+  }
+
+  onError(error: TestError): void {
+    process.stderr.write(`${error.message}\n`);
   }
 }
 
