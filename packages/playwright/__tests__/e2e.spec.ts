@@ -7,7 +7,6 @@ import { randomBytes } from 'node:crypto';
 import { describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
 import { fileURLToPath } from 'node:url';
 
-
 describe('#e2e', () => {
   beforeAll(() => {
     const buildCoreResult = spawnSync('npm', ['run', 'build'], {
@@ -32,7 +31,7 @@ describe('#e2e', () => {
     await copyFile(
       join(root, '..', 'package.json'),
       join(root, 'package.json'),
-    )
+    );
     await writeFile(
       join(root, 'playwright.config.ts'),
       "export default { testDir: './tests', reporter: [['list'], ['@knapsack-pro/playwright/reporters/batch']] };",
@@ -65,10 +64,10 @@ describe('#e2e', () => {
   }
 
   function runKnapsackPro(args: string[] = [], env: NodeJS.ProcessEnv = {}) {
-  const cli = fileURLToPath(
-    new URL('../lib/knapsack-playwright.js', import.meta.url),
-  );
-  const result = spawnSync(process.execPath, [cli, ...args], {
+    const cli = fileURLToPath(
+      new URL('../lib/knapsack-playwright.js', import.meta.url),
+    );
+    const result = spawnSync(process.execPath, [cli, ...args], {
       cwd: root,
       stdio: ['inherit', 'pipe', 'pipe'],
       encoding: 'utf8',
@@ -106,9 +105,7 @@ describe('#e2e', () => {
 
     // Knapsack Pro
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout).toContain(
-      'Running @knapsack-pro/playwright',
-    ); // Start
+    expect(stdout).toContain('Running @knapsack-pro/playwright'); // Start
     expect(stdout).toContain('cliArguments:');
 
     // Playwright test runner
@@ -135,7 +132,12 @@ describe('#e2e', () => {
     });
 
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout.split("\n").filter(line => !line.includes("Tests to run:")).join("\n")).not.toContain('tests/failing.test.ts');
+    expect(
+      stdout
+        .split('\n')
+        .filter((line) => !line.includes('Tests to run:'))
+        .join('\n'),
+    ).not.toContain('tests/failing.test.ts');
     expect(stdout).toContain('tests/passing.test.ts');
     expect(stdout).toContain('1 passed');
     expect(result.status).toEqual(0);
@@ -294,8 +296,8 @@ describe('#e2e', () => {
       KNAPSACK_PRO_TEST_FILE_LIST_SOURCE_FILE: 'list.txt',
     });
 
-   const stderr = stripVTControlCharacters(result.stderr);
-   expect(stderr).toContain("Error: No tests found");
+    const stderr = stripVTControlCharacters(result.stderr);
+    expect(stderr).toContain('Error: No tests found');
 
     expect(result.status).toEqual(1);
   });
