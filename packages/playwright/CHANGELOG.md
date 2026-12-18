@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+### Patch Changes
+
+- 3ef82db: Show errors from `playwright test --list` (e.g., a config or import failure) instead of swallowing them.
+
 ## 0.4.2
 
 ### Patch Changes
