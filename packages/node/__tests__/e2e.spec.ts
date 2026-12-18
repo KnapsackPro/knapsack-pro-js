@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
 import { copyFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 describe('#e2e', () => {
   beforeAll(() => {
@@ -26,7 +27,6 @@ describe('#e2e', () => {
     root = await realpath(
       await mkdir(join(process.cwd(), tmpdir()), { recursive: true }),
     );
-    writeFile(join(root, 'package.json'), '');
     // Node test reports paths relative to package.json (not process.cwd)
     await copyFile(
       join(root, '..', 'package.json'),
@@ -62,7 +62,10 @@ describe('#e2e', () => {
   }
 
   function runKnapsackPro(args: string[] = [], env: NodeJS.ProcessEnv = {}) {
-    const result = spawnSync('npx', ['@knapsack-pro/node', ...args], {
+    const cli = fileURLToPath(
+      new URL('../lib/knapsack-node.js', import.meta.url),
+    );
+    const result = spawnSync(process.execPath, [cli, ...args], {
       cwd: root,
       stdio: ['inherit', 'pipe', 'pipe'],
       encoding: 'utf8',
@@ -377,7 +380,7 @@ describe('#e2e', () => {
     expect(result.status).toEqual(1);
   });
 
-  it('it marks the path as failed with an import error', async () => {
+  it('marks the path as failed with an import error', async () => {
     await writeFile(
       join(root, 'tests', 'failing.test.ts'),
       `import { test } from 'node:test';
