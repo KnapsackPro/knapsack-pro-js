@@ -121,7 +121,7 @@ describe('#e2e', () => {
     expect(stdout).toContain('[@knapsack-pro/core] info: 201 Created'); // Subset
 
     expect(result.status).toEqual(0);
-  });
+  }, 5_000);
 
   it('runs one of two test files with KNAPSACK_PRO_TEST_FILE_LIST_SOURCE_FILE', async () => {
     await Promise.all([writePassingTest(), writeFailingTest()]);
@@ -141,7 +141,7 @@ describe('#e2e', () => {
     expect(stdout).toContain('tests/passing.test.ts');
     expect(stdout).toContain('1 passed');
     expect(result.status).toEqual(0);
-  });
+  }, 5_000);
 
   it('handles failed tests', async () => {
     await writePassingTest();
@@ -166,7 +166,7 @@ describe('#e2e', () => {
     expect(stdout).toContain('Running 2 tests');
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('handles errors', async () => {
     await writeFile(
@@ -184,7 +184,7 @@ describe('#e2e', () => {
     expect(stderr).toContain('ReferenceError: xxx is not defined');
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('records the duration', async () => {
     await writeFile(
@@ -223,7 +223,7 @@ describe('#e2e', () => {
     }
 
     expect(result.status).toEqual(0);
-  });
+  }, 5_000);
 
   it('handles an error in a before hook', async () => {
     await writeFile(
@@ -246,7 +246,7 @@ describe('#e2e', () => {
     );
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('handles an error in an after hook', async () => {
     await writeFile(
@@ -269,7 +269,7 @@ describe('#e2e', () => {
     );
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('marks the path as failed with an import error', async () => {
     await writeFile(
@@ -287,7 +287,7 @@ describe('#e2e', () => {
     expect(stderr).toContain('Error: Cannot find module');
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('fails with a missing scheduled file', async () => {
     await writeFile(join(root, 'list.txt'), 'tests/missing.test.ts');
@@ -300,7 +300,7 @@ describe('#e2e', () => {
     expect(stderr).toContain('Error: No tests found');
 
     expect(result.status).toEqual(1);
-  });
+  }, 5_000);
 
   it('skips todo tests', async () => {
     await writeFile(
@@ -320,5 +320,5 @@ describe('#e2e', () => {
     );
 
     expect(result.status).toEqual(0);
-  });
+  }, 5_000);
 });
