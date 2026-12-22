@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3
+
+### Patch Changes
+
+- 37b79ab: Fail batches when assigned Vitest files do not finish or Vitest reports unhandled errors. Log the affected files and error details, and include the affected paths when retrying failures. Respect Vitest's `dangerouslyIgnoreUnhandledErrors` option.
+
 ## 0.7.2
 
 ### Patch Changes
