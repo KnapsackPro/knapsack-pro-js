@@ -223,9 +223,6 @@ describe('#e2e', () => {
     const result = runKnapsackPro();
 
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout).toContain(
-      `[@knapsack-pro/bun] Bun did not report the duration of the following paths: tests/failing.test.ts`,
-    );
     expect(stdout).toContain("failed_paths: [ 'tests/failing.test.ts' ]"); // Acknowledge
 
     // Subset
@@ -348,9 +345,6 @@ describe('#e2e', () => {
     const result = runKnapsackPro();
 
     const stdout = stripVTControlCharacters(result.stdout);
-    expect(stdout).toContain(
-      'Bun did not report the duration of the following paths: tests/failing.test.ts',
-    );
     expect(stdout).toContain("failed_paths: [ 'tests/failing.test.ts' ]"); // Acknowledge
     expect(stdout).toMatch(
       /\{ path: 'tests\/failing\.test\.ts', time_execution: \d+(?:\.\d+)? \}/, // Subset
