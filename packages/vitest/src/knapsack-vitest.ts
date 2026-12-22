@@ -78,29 +78,7 @@ async function main() {
       process.exit(1);
     }
 
-    const unhandledErrors = vitest.state.getUnhandledErrors();
-    const { incompletePaths, unhandledErrorCount, ...batchState } =
-      extractBatchState(
-        paths,
-        vitest.state.getTestModules(),
-        unhandledErrors,
-        process.cwd(),
-        vitest.config.dangerouslyIgnoreUnhandledErrors,
-      );
-
-    if (unhandledErrorCount > 0) {
-      knapsackProLogger.error(
-        `[@knapsack-pro/vitest] Vitest reported ${unhandledErrorCount} unhandled error(s).`,
-      );
-      vitest.logger.printUnhandledErrors(unhandledErrors);
-    }
-    if (incompletePaths.length > 0) {
-      knapsackProLogger.error(
-        `[@knapsack-pro/vitest] Assigned test files did not finish:\n${incompletePaths.join('\n')}`,
-      );
-    }
-
-    return batchState;
+    return extractBatchState(paths, process.cwd(), vitest);
   };
 
   const onError: onQueueFailureType = () => {};

@@ -37,10 +37,12 @@ export const extractState = (testModules: TestModule[]) => {
         testModule.diagnostic().setupDuration) /
       1000;
 
+    // `moduleId` is normally an absolute path with forward slashes
+    // but it may be a virtual path (not existing on disk).
     if (testModule.errors().length > 0) {
       const filePath = relative(
         testModule.project.vitest.config.root,
-        testModule.moduleId, // This may be a virtual path (not existing on disk).
+        testModule.moduleId,
       );
       const duration = testModule.diagnostic().duration / 1000;
       recordedPaths[filePath] =
@@ -95,18 +97,17 @@ export const normalizePaths = (
   );
 };
 
-const finishedStates: TestModuleState[] = ['passed', 'failed', 'skipped'];
+const FINISHED_STATES: TestModuleState[] = ['passed', 'failed', 'skipped'];
 
 export const extractBatchState = (
   scheduledPaths: string[],
-  testModules: TestModule[],
-  unhandledErrors: unknown[],
   cwd: string,
-  dangerouslyIgnoreUnhandledErrors = false,
+  vitest: Vitest,
 ) => {
-  const unhandledErrorCount = dangerouslyIgnoreUnhandledErrors
+  const unhandledErrorCount = vitest.config.dangerouslyIgnoreUnhandledErrors
     ? 0
-    : unhandledErrors.length;
+    : vitest.state.getUnhandledErrors().length;
+  const testModules = vitest.state.getTestModules();
   const incompletePaths = scheduledPaths.filter((path) => {
     const moduleId = resolve(cwd, path.replace(/:\d+$/, '')).replaceAll(
       '\\',
@@ -117,7 +118,9 @@ export const extractBatchState = (
     );
     return (
       modules.length === 0 ||
-      modules.some((testModule) => !finishedStates.includes(testModule.state()))
+      modules.some(
+        (testModule) => !FINISHED_STATES.includes(testModule.state()),
+      )
     );
   });
   const { recordedPaths, failedPaths } = extractState(testModules);
@@ -134,7 +137,5 @@ export const extractBatchState = (
       incompletePaths.length === 0 &&
       testModules.every((testModule) => testModule.ok()),
     failedPaths,
-    incompletePaths,
-    unhandledErrorCount,
   };
 };
